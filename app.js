@@ -223,7 +223,7 @@ function card(g,o={}){
   const fav=favorites.has(g.slug),blur=concealed(g.adult);
   return `<article class="card">
     <div class="cover">
-      ${g.image?`<img src="${esc(g.image)}" loading="lazy" decoding="async" alt="" class="${blur?"blur":""}">`:`<div class="cover-placeholder" aria-hidden="true">${esc(g.title[0])}</div>`}
+      ${g.image?`<img src="${esc(g.image)}" width="316" height="129" loading="lazy" decoding="async" alt="" class="${blur?"blur":""}">`:`<div class="cover-placeholder" aria-hidden="true">${esc(g.title[0])}</div>`}
       ${blur?'<div class="cover-label"><span>+18 · Iniciá sesión para ver</span></div>':""}
       <div class="card-tags"><span class="tag age">+18</span>${hasNewSeason(g)?'<span class="tag season">Nueva temporada</span>':freshness(g)}</div>
       <div class="platforms">${g.pc?'<span class="tag">PC</span>':""}${g.android?'<span class="tag green">Android</span>':""}</div>
@@ -319,6 +319,7 @@ function applyGames(next){
   const activeSlug=active?.slug;
   games=next;
   categoryButtons();annotateSeen();render();renderFeatured();
+  document.body.classList.remove("cargando");
   if(activeSlug){
     const updated=games.find(g=>g.slug===activeSlug);
     if(updated){active=updated;fillGame(false)}
@@ -348,6 +349,7 @@ async function loadCatalog(){
   }catch(e){
     console.error(e);
     $("grid").setAttribute("aria-busy","false");
+    document.body.classList.remove("cargando");
     if(!cache){games=[];render();$("emptyTitle").textContent="No pudimos cargar el catálogo";$("emptyText").textContent="Revisá tu conexión y volvé a cargar la página."}
     $("catalogStatus").textContent=cache?"Estás viendo una copia guardada. No se pudo comprobar si hay novedades.":"El catálogo no está disponible en este momento.";
   }

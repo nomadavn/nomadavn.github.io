@@ -1102,3 +1102,15 @@ body .filters{background:rgba(255,255,255,.03)}
   .rail .platforms{display:none}
   .rail .fav{width:34px;height:34px}
 }
+
+/* Mientras llega el catálogo se reserva el lugar del carrusel y de "Populares", así la página no se corre al aparecer (CLS). */
+body.cargando #hero[hidden],body.cargando #popularSection[hidden]{display:block!important}
+body.cargando #hero[hidden]{min-height:320px;border-radius:var(--r-xl);border:1px solid var(--line);background:linear-gradient(100deg,#19151c 25%,#29212e 45%,#19151c 65%);background-size:250% 100%;animation:shimmer 1.7s infinite}
+body.cargando #hero[hidden]>*{display:none!important}
+body.cargando #popularSection[hidden]>*{visibility:hidden}
+body.cargando #popularSection[hidden]{min-height:318px}
+@media(min-width:1500px){body.cargando #hero[hidden]{min-height:340px}}
+@media(max-width:720px){
+  body.cargando #hero[hidden]{min-height:128px;border-radius:var(--r-lg)}
+  body.cargando #popularSection[hidden]{min-height:257px}
+}
