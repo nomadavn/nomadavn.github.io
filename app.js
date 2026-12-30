@@ -320,6 +320,7 @@ function applyGames(next){
   games=next;
   categoryButtons();annotateSeen();render();renderFeatured();
   document.body.classList.remove("cargando");
+  actualizarTrust();
   if(activeSlug){
     const updated=games.find(g=>g.slug===activeSlug);
     if(updated){active=updated;fillGame(false)}
@@ -1958,3 +1959,58 @@ authentication().catch(()=>{});
   else schedule();
 })();
 
+
+/* ================= DETALLES PREMIUM ================= */
+/* Franja de datos bajo el buscador: cantidad de novelas, plataformas y última novedad. */
+function actualizarTrust(){
+  const el=$("trust");if(!el||!games.length)return;
+  const ultima=games.reduce((m,g)=>Math.max(m,Date.parse(g.updated)||0,Date.parse(g.created)||0),0);
+  const rel=tiempoRelativo(new Date(ultima).toISOString());
+  const plats=games.some(g=>g.pc)&&games.some(g=>g.android)?"PC y Android":games.some(g=>g.android)?"Android":"PC";
+  el.innerHTML=`<span><i class="live" aria-hidden="true"></i><b>${games.length}</b> novelas en español</span><span>Para <b>${plats}</b></span>${rel?`<span>Última novedad: <b>${esc(rel)}</b></span>`:""}`;
+  el.classList.add("on");
+}
+(()=>{
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Brillo rosa que sigue al mouse dentro de cada tarjeta (solo con mouse). */
+  if(matchMedia("(hover:hover)").matches&&!reduce){
+    document.addEventListener("pointermove",e=>{
+      const c=e.target.closest&&e.target.closest(".card");if(!c)return;
+      const r=c.getBoundingClientRect();
+      c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");
+    },{passive:true});
+  }
+  /* Las tarjetas y los títulos de sección aparecen suavemente al llegar a la pantalla. */
+  if(!reduce&&"IntersectionObserver" in window){
+    const sel=".card,.section-head,.support";
+    const io=new IntersectionObserver(es=>es.forEach(en=>{
+      if(!en.isIntersecting)return;
+      const t=en.target;io.unobserve(t);t.classList.add("in");
+      t.addEventListener("animationend",()=>{t.classList.remove("rv","in");t.style.removeProperty("--d")},{once:true});
+    }),{rootMargin:"0px 0px -5% 0px"});
+    const mark=root=>{
+      if(!root||!root.querySelectorAll)return;
+      const list=[...(root.matches&&root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)].filter(x=>!x.classList.contains("rv")&&!x.closest("dialog"));
+      list.forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--d",(i%6)*60+"ms");io.observe(el)});
+    };
+    const main=document.querySelector("main");
+    mark(main);
+    new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)mark(n)}))).observe(main,{childList:true,subtree:true});
+  }
+  /* Botón para volver arriba y sombra del encabezado al bajar. */
+  const up=document.createElement("button");
+  up.type="button";up.className="to-top";up.setAttribute("aria-label","Volver arriba");up.textContent="↑";up.hidden=true;
+  up.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
+  document.body.appendChild(up);
+  const header=document.querySelector(".header");
+  let tick=false;
+  const onScroll=()=>{
+    if(tick)return;tick=true;
+    requestAnimationFrame(()=>{
+      tick=false;const y=scrollY;
+      up.hidden=y<900;
+      if(header)header.classList.toggle("scrolled",y>8);
+    });
+  };
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();

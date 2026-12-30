@@ -1114,3 +1114,34 @@ body.cargando #popularSection[hidden]{min-height:318px}
   body.cargando #hero[hidden]{min-height:128px;border-radius:var(--r-lg)}
   body.cargando #popularSection[hidden]{min-height:257px}
 }
+
+/* ===== Detalles premium ===== */
+.trust{min-height:30px;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--dim);opacity:0;transition:opacity .6s ease}
+.trust.on{opacity:1}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust b{color:#f6ecee;font-weight:700;font-variant-numeric:tabular-nums}
+.trust .live{position:relative;width:8px;height:8px;border-radius:50%;background:#4cc98a}
+.trust .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#4cc98a;animation:live-ring 2.4s ease-out infinite}
+@keyframes live-ring{from{transform:scale(1);opacity:.6}to{transform:scale(3.2);opacity:0}}
+
+/* Brillo que sigue al mouse */
+.card::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,84,112,.17),transparent 55%)}
+@media(hover:hover){.card:hover::after{opacity:1}}
+
+/* Aparición al llegar a la pantalla (solo opacidad y movimiento, no mueve el resto de la página) */
+.rv{opacity:0}
+.rv.in{animation:rv-in .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes rv-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.header{transition:box-shadow .25s ease,background-color .25s ease}
+.header.scrolled{background:rgba(10,7,12,.94);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+
+.to-top{position:fixed;right:18px;bottom:20px;z-index:15;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,84,112,.45);
+  background:rgba(16,13,18,.78);color:#fff;font-size:1.2rem;font-weight:700;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(255,59,92,.25);transition:transform .2s ease,box-shadow .2s ease}
+.to-top[hidden]{display:none}
+.to-top:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 26px rgba(255,59,92,.45)}
+.to-top:focus-visible{outline:2px solid #ff5470;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1}.rv.in{animation:none}.trust .live::after{animation:none}}
+@media(max-width:720px){.trust{min-height:50px}}
