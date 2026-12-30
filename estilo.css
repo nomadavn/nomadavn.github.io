@@ -1095,3 +1095,10 @@ body .filters{background:rgba(255,255,255,.03)}
   body .grid .card-body{-webkit-backdrop-filter:none;backdrop-filter:none}
   body :is(.btn,.iconbtn):not(.primary):not(.card-dl){background:#211b25;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* Celular: en las filas horizontales la portada es chica y las etiquetas, la posición y el corazón se tapaban entre sí. */
+@media(max-width:720px){
+  .rail .cover{aspect-ratio:16/10}
+  .rail .platforms{display:none}
+  .rail .fav{width:34px;height:34px}
+}
