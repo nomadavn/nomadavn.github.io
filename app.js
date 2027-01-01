@@ -489,7 +489,7 @@ const EYE='<svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" 
 function paintViews(slug){
   if(!statsT&&!stats[slug])return;
   const n=stats[slug]?.v||0;
-  document.querySelectorAll("[data-vis]").forEach(el=>{if(el.dataset.vis===slug)el.innerHTML=EYE+"<span>"+viewsText(n)+" visitas</span>"});
+  document.querySelectorAll("[data-vis]").forEach(el=>{if(el.dataset.vis===slug)el.innerHTML=EYE+"<span>"+viewsText(n)+(n===1?" visita":" visitas")+"</span>"});
   if(active&&active.slug===slug)$("gameMeta").textContent=metaText(active);
 }
 function paintAllViews(){[...new Set([...document.querySelectorAll("[data-vis]")].map(e=>e.dataset.vis))].forEach(paintViews)}
@@ -499,7 +499,7 @@ function requestViews(){
   loadStats().catch(e=>console.warn("Estadísticas:",e?.code||e));
 }
 function metaText(g){
-  const v=statsT||stats[g.slug]?viewsText(stats[g.slug]?.v||0)+" visitas":"";
+  const vn=stats[g.slug]?.v||0;const v=statsT||stats[g.slug]?viewsText(vn)+(vn===1?" visita":" visitas"):"";
   return [g.size,g.pc?"PC":"",g.android?"Android":"","Español",v].filter(Boolean).join(" · ");
 }
 async function countVisit(g){
