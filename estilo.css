@@ -1227,3 +1227,53 @@ body .dialog-close:focus-visible{outline:2px solid rgba(255,255,255,.6)!importan
   .shot{width:78vw;max-width:300px}
   .downloads{padding:18px}
 }
+
+/* ===== PREMIUM: carrusel de destacados (tipo cine) =====
+   Imagen a toda la portada con zoom lento, texto en capas que entra de a poco, datos del juego, dos botones,
+   indicadores clicables y flechas de vidrio. En el celular sigue compacto. */
+body.ux-polish .hero{outline:none;animation:none}
+@media(min-width:721px){
+  body .hero{min-height:420px;border-radius:28px;border-color:rgba(255,255,255,.08);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,84,112,.10)}
+  body .hero::after{background:
+    radial-gradient(900px 420px at 0% 100%,rgba(255,59,92,.20),transparent 60%),
+    linear-gradient(90deg,rgba(10,7,12,.94) 0%,rgba(10,7,12,.74) 38%,rgba(10,7,12,.16) 76%,rgba(10,7,12,0) 100%),
+    linear-gradient(0deg,rgba(10,7,12,.88) 0%,rgba(10,7,12,0) 48%)}
+  body .hero-bg{transform-origin:70% 40%;translate:calc(var(--px,0)*-12px) calc(var(--py,0)*-7px);transition:translate .5s ease-out}
+  body .hero.swap .hero-bg{animation:hero-fade .9s ease both,hero-zoom 18s ease-out both}
+  body .hero-copy{padding:56px 56px 64px;max-width:760px}
+  body .hero-tags{gap:8px;margin-bottom:18px}
+  body .hero-tags .tag{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f1e6e9;backdrop-filter:blur(8px)}
+  body .hero-tags .tag.accent{background:rgba(255,59,92,.22);border-color:rgba(255,84,112,.55);color:#ffc4d0}
+  body .hero-tags .tag.green{color:#8fe8b8;border-color:rgba(76,201,138,.4)}
+  body .hero h2{font-size:clamp(2.3rem,4.6vw,3.9rem);line-height:1.04;letter-spacing:-.05em;font-weight:800;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  body .hero-meta{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:16px;font-size:.85rem;color:#d2c4c9}
+  body .hero-meta span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--accent);margin:0 12px;vertical-align:middle}
+  body .hero p{margin:16px 0 28px;font-size:1.02rem;line-height:1.65;max-width:58ch;color:#dccfd4;-webkit-line-clamp:3}
+  body .hero-bottom{gap:12px}
+  body .hero-bottom .btn{min-height:52px;padding:0 28px;font-size:.95rem;border-radius:14px}
+  body .hero-ghost{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  body .hero-nav{right:32px;bottom:32px;gap:10px}
+  body .hero-nav .btn{width:50px;height:50px;border-radius:50%;background:rgba(16,13,18,.55)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(12px)}
+  body .hero-index{right:36px;top:32px;font-size:.78rem;letter-spacing:.14em;color:#ffffffb8}
+  .hero-dots{position:absolute;left:56px;bottom:24px;display:flex;gap:6px;z-index:3}
+  .hero-dot{position:relative;width:34px;height:22px;padding:0;background:none;border:0;cursor:pointer}
+  .hero-dot::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.28);transition:background .25s ease,transform .25s ease;transform-origin:left}
+  .hero-dot:hover::before{background:rgba(255,255,255,.5)}
+  .hero-dot[aria-current="true"]::before{background:var(--accent);box-shadow:0 0 12px rgba(255,59,92,.7)}
+  /* Entrada escalonada del texto al cambiar de destacado */
+  body .hero.swap .hero-copy>*{animation:hero-up .75s cubic-bezier(.2,.7,.2,1) both}
+  body .hero.swap .hero-copy>:nth-child(2){animation-delay:.06s}
+  body .hero.swap .hero-copy>:nth-child(3){animation-delay:.12s}
+  body .hero.swap .hero-copy>:nth-child(4){animation-delay:.18s}
+  body .hero.swap .hero-copy>:nth-child(5){animation-delay:.26s}
+}
+@media(min-width:1500px){body .hero{min-height:460px}}
+@media(max-width:720px){.hero-meta,.hero-dots,.hero-ghost{display:none!important}}
+@keyframes hero-fade{from{opacity:0}to{opacity:1}}
+@keyframes hero-zoom{from{transform:scale(1.02)}to{transform:scale(1.11)}}
+@keyframes hero-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body .hero.swap .hero-copy>*,body .hero.swap .hero-bg{animation:none}}
+
+/* Lugar reservado mientras carga el catálogo: igual de alto que el carrusel nuevo */
+@media(min-width:721px){body.cargando #hero[hidden]{min-height:420px;border-radius:28px}}
+@media(min-width:1500px){body.cargando #hero[hidden]{min-height:460px}}

@@ -314,6 +314,10 @@ function updateHero(){
     (g.pc?'<span class="tag">PC</span>':"")+(g.android?'<span class="tag green">Android</span>':"");
   $("heroIndex").textContent=`${String(heroPosition+1).padStart(2,"0")} / ${String(featured.length).padStart(2,"0")}`;
   $("heroPrev").hidden=$("heroNext").hidden=featured.length<2;
+  const rel=tiempoRelativo(g.created);
+  $("heroMeta").innerHTML=[g.size?esc(g.size):"",(g.categories||[]).slice(0,3).map(esc).join(" · "),rel?"Publicado "+esc(rel):""].filter(Boolean).map(x=>`<span>${x}</span>`).join("");
+  $("heroDots").innerHTML=featured.length>1?featured.map((_,i)=>`<button type="button" class="hero-dot" data-i="${i}" aria-label="Ver destacado ${i+1} de ${featured.length}"${i===heroPosition?' aria-current="true"':""}></button>`).join(""):"";
+  const hero=$("hero");hero.classList.remove("swap");void hero.offsetWidth;hero.classList.add("swap");
 }
 function applyGames(next){
   const activeSlug=active?.slug;
@@ -720,6 +724,14 @@ $("heroNext").onclick=()=>moveHero(1);
   h.addEventListener("touchend",e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>50)moveHero(d<0?1:-1)},{passive:true});
 })();
 $("heroOpen").onclick=()=>{if(featured[heroPosition])openGame(featured[heroPosition].slug)};
+$("heroDl").onclick=()=>{if(featured[heroPosition])openGame(featured[heroPosition].slug,true)};
+$("heroDots").addEventListener("click",e=>{const b=e.target.closest(".hero-dot");if(!b)return;heroPosition=Number(b.dataset.i)||0;updateHero()});
+/* Leve movimiento de la imagen del destacado al mover el mouse (solo computadora). */
+if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const h=$("hero");
+  h.addEventListener("pointermove",e=>{const r=h.getBoundingClientRect();h.style.setProperty("--px",((e.clientX-r.left)/r.width*2-1).toFixed(3));h.style.setProperty("--py",((e.clientY-r.top)/r.height*2-1).toFixed(3))},{passive:true});
+  h.addEventListener("pointerleave",()=>{h.style.setProperty("--px",0);h.style.setProperty("--py",0)});
+}
 
 /* ================= FICHA Y SINOPSIS ================= */
 function openGame(slug,aDescargas){
