@@ -225,8 +225,7 @@ function card(g,o={}){
     <div class="cover">
       ${g.image?`<img src="${esc(g.image)}" width="316" height="129" loading="lazy" decoding="async" alt="" class="${blur?"blur":""}">`:`<div class="cover-placeholder" aria-hidden="true">${esc(g.title[0])}</div>`}
       ${blur?'<div class="cover-label"><span>+18 · Iniciá sesión para ver</span></div>':""}
-      <div class="card-tags"><span class="tag age">+18</span>${hasNewSeason(g)?'<span class="tag season">Nueva temporada</span>':freshness(g)}</div>
-      <div class="platforms">${g.pc?'<span class="tag">PC</span>':""}${g.android?'<span class="tag green">Android</span>':""}</div>
+      <div class="card-tags">${hasNewSeason(g)?'<span class="tag season">Nueva temporada</span>':freshness(g)}</div>
       ${o.rank?`<span class="rank r${Math.min(o.rank,4)}" aria-label="Puesto ${o.rank}">${o.rank}</span>`:""}
       <button class="fav" type="button" data-favorite="${esc(g.slug)}" aria-label="${fav?"Quitar de":"Agregar a"} favoritos: ${esc(g.title)}" aria-pressed="${fav}">${heart(fav)}</button>
     </div>
@@ -234,6 +233,7 @@ function card(g,o={}){
       <div class="genres">${g.categories.slice(0,2).map(c=>`<span>${esc(c)}</span>`).join('<span aria-hidden="true">/</span>')}</div>
       <h3 class="card-title"><button type="button" data-game="${esc(g.slug)}">${esc(g.title)}</button></h3>
       ${g.description?`<p class="card-excerpt">${esc(extracto(g.description))}</p>`:""}
+      <div class="card-facts"><span class="tag age">+18</span>${g.pc?'<span class="tag">PC</span>':""}${g.android?'<span class="tag green">Android</span>':""}</div>
       <div class="card-meta"><span>${esc(g.size||"Novela visual")}${fechaCard(g)?` · ${fechaCard(g)}`:""}</span><span class="views" data-vis="${esc(g.slug)}"></span></div>
       <button class="card-dl" type="button" data-download="${esc(g.slug)}" aria-label="Descargar ${esc(g.title)}">Descargar</button>
       ${!o.rank&&!o.note&&lists[g.slug]?`<div class="card-note">${lists[g.slug]==="p"?"En tu lista: por jugar":"Terminado"}</div>`:""}
